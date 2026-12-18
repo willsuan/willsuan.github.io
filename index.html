@@ -2492,9 +2492,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         if (seconds !== lastValue) {
           var extra = counts[1] - counts[0];
-          var report = extra ? 'The new rule clears ' + timeText.format(extra) + ' more ' + (extra === 1 ? 'scan' : 'scans') + ' for a repeat.' :
-            (counts[0] === 4096 ? 'Both rules now clear every scan.' : 'Neither rule has cleared a scan yet.');
-          stage.say('After ' + seconds + ' s, ' + report[0].toLowerCase() + report.slice(1));
+          var report;
+          if (extra) report = 'the new rule clears ' + timeText.format(extra) + ' more ' + (extra === 1 ? 'scan' : 'scans') + ' for a repeat.';
+          else if (!counts[0]) report = 'neither rule has cleared a scan yet.';
+          else if (counts[0] === waits.length / 2) report = 'both rules now clear every scan.';
+          else report = 'both rules clear ' + timeText.format(counts[0]) + ' of 4,096 scans.';
+          stage.say('After ' + seconds + ' s, ' + report);
           stage.c.setAttribute('aria-label', 'At ' + seconds + ' seconds after heating, ' + counts[0] + ' of 4,096 simulated scans can restart under the earlier rule and ' + counts[1] + ' under the new rule.');
           lastValue = seconds;
         }
