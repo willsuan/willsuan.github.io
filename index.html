@@ -25,7 +25,6 @@ header img { grid-row: span 2; width: 7rem; height: 7rem; object-fit: cover; obj
 h1 { align-self: end }
 nav { display: flex; gap: .4rem 1.05rem; flex-wrap: wrap; align-self: start }
 nav a:first-child { font-weight: 600 }
-.project { display: grid; grid-template-columns: 1fr 10.5rem; gap: 1.4rem; align-items: start }
 figure { margin: .3rem 0 0 }
 figure img { width: 100%; height: auto; display: block; border-radius: 4px }
 fieldset { margin: 1rem 0; padding: 0; border: 0; min-width: 0 }
@@ -34,6 +33,7 @@ fieldset label { display: inline-flex; align-items: center; gap: .3rem; padding:
 fieldset input { margin: 0; accent-color: #155b91 }
 fieldset figure { width: 100%; margin: .4rem 0; display: none }
 fieldset figcaption { text-align: left; font-size: .94rem }
+fieldset:has(#lattice:checked) .lattice, fieldset:has(#sparse:checked) .sparse, fieldset:has(#reconstruction:checked) .reconstruction,
 fieldset:has(#forecast:checked) .forecast, fieldset:has(#straight:checked) .straight, fieldset:has(#turn:checked) .turn { display: block }
 @supports not selector(:has(*)) { fieldset figure { display: block } fieldset label { display: none } }
 figcaption { font-size: .82rem; color: #525f6d; margin-top: .4rem; text-align: center }
@@ -47,8 +47,7 @@ small { font-size: .92rem; color: #525f6d }
   header img { grid-row: auto; width: 5rem; height: 5rem }
   h1 { align-self: center }
   nav { grid-column: 1 / -1 }
-  .project { grid-template-columns: 1fr; gap: .6rem }
-  figure { width: min(100%, 15rem); margin: 0 auto }
+  fieldset label { font-size: .86rem; margin-right: .35rem }
   dl { display: block }
   dt { margin-top: .85rem }
 }
@@ -72,16 +71,28 @@ small { font-size: .92rem; color: #525f6d }
 <p>Based in Boulder, CO, I’m looking for software engineering and research roles, especially in the San Francisco Bay Area.</p>
 
 <h2>Natural Sciences</h2>
-<div class="project">
-<div>
 <h3><a href="https://github.com/willsuan/computational-microscopy">Computational Microscopy</a></h3>
 <p>We reduced mean position error from 582 to 448 µm across 63 simulated microscopes by using both beam spot width and position for calibration. In another of our seven studies, we processed simulated STEM scans 27% faster by detecting defects directly from measured pixels, with no clear change in detection accuracy.</p>
-</div>
-<figure>
-<img src="afm.png" width="320" height="320" alt="Simulated surface height map with bright peaks and dark depressions">
-<figcaption>Simulated AFM scan</figcaption>
+
+<fieldset>
+<legend>Detecting defects from 20% of the pixels</legend>
+<label><input id="lattice" type="radio" name="scan" checked>Reference</label>
+<label><input id="sparse" type="radio" name="scan">Sparse scan</label>
+<label><input id="reconstruction" type="radio" name="scan">Reconstruction</label>
+<figure class="lattice">
+<a href="lattice.png"><img src="lattice.png" alt="Synthetic lattice with a dimmed site circled in teal at lower right and a false alarm in gold at upper left." width="1344" height="792"></a>
+<figcaption>In this synthetic test, the detector flagged two sites in the region shown. Only the lower-right site was deliberately dimmed. Switch to the sparse scan to see what the detector saw.</figcaption>
 </figure>
-</div>
+<figure class="sparse">
+<a href="sparse.png"><img src="sparse.png" alt="The same region with only the sampled pixels visible. The two circles mark the direct detector’s predictions." width="1344" height="792"></a>
+<figcaption>The detector used only the sampled pixels. Across the full synthetic lattice, it found all 97 dimmed sites and flagged two others by mistake.</figcaption>
+</figure>
+<figure class="reconstruction">
+<a href="reconstruction.png"><img src="reconstruction.png" alt="Reconstructed lattice with both original predictions marked for comparison." width="1344" height="792"></a>
+<figcaption>A separate method estimated the missing pixels from the lattice pattern. The circles still show the direct detector’s predictions so you can compare the same locations.</figcaption>
+</figure>
+</fieldset>
+<small><a href="https://github.com/willsuan/computational-microscopy/tree/498e1205b554c19b4fbaae9cdb257091a9cf2416/studies/sparse-stem-defect-detection/study/example">Synthetic test data and code</a> · Separate from the speed benchmark</small>
 
 <h2>ML and Robotics</h2>
 <h3><a href="https://github.com/willsuan/2026-Rover-Code">CU Boulder Rover</a> · University Rover Challenge 2026</h3>
