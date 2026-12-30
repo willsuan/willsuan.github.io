@@ -28,6 +28,7 @@ nav a:first-child { font-weight: 600 }
 .project { display: grid; grid-template-columns: 1fr 10.5rem; gap: 1.4rem; align-items: start }
 figure { margin: .3rem 0 0 }
 figure img { width: 100%; height: auto; display: block; border-radius: 4px }
+.drive { aspect-ratio: 1; object-fit: cover; object-position: 37% center }
 figcaption { font-size: .82rem; color: #525f6d; margin-top: .4rem; text-align: center }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; margin: 1rem 0 }
 dt, strong { color: #192738; font-weight: 650 }
@@ -82,8 +83,8 @@ small { font-size: .92rem; color: #525f6d }
 <p>I updated the rover’s ROS 2 software to publish <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/5">timestamped object detections</a> for each camera frame it processes. I also proposed <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/6">shared messages for motion and sensing</a> and <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/4">timeouts for stale motion commands</a>.</p>
 </div>
 <figure>
-<img src="rover-vision.svg" width="320" height="320" alt="Illustrated bounding boxes around a hammer and a bottle">
-<figcaption>Rover vision illustration</figcaption>
+<a href="rover-drive.jpg"><img class="drive" src="rover-drive.jpg" width="960" height="540" alt="View full simulation frame of the six-wheeled CU rover approaching an obstacle"></a>
+<figcaption><a href="https://github.com/willsuan/2026-Rover-Code/tree/7e1ba572753c19bacc378cf122062c7bbad0bddf/tools/drive_review/film/choices">Drive simulation</a></figcaption>
 </figure>
 </div>
 
