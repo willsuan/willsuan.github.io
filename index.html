@@ -3,28 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Will Suan</title>
+<title>Will Suan · Computational Science and Robotics</title>
+<meta name="description" content="Will Suan’s work in computational microscopy, robotics, and open-source scientific software. Based in Boulder, Colorado.">
 <style>
-body { max-width: 41rem; margin: 0 auto; padding: clamp(2rem,7vw,4rem) 1.3rem; color: #22262c; font: 1rem/1.55 system-ui,sans-serif }
-h1,h2 { font-family: Georgia,serif; line-height: 1.2; margin: 0 }
-h1 { font-size: 2.35rem }
-h2 { font-size: 1.5rem; margin-top: 2rem; padding-bottom: .4rem; border-bottom: 1px solid #ddd }
-h3 { font-size: 1.04rem; margin: 1.15rem 0 .2rem }
-p { margin: .2rem 0; color: #454b53 }
-a { color: #175697; text-underline-offset: .18em }
-a:hover { color: #103660 }
-header { display: flex; align-items: center; gap: clamp(1rem,4vw,1.6rem) }
-header img { width: clamp(5rem,19vw,7.5rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 32%; border-radius: 50% }
-nav { display: flex; gap: .25rem 1.1rem; flex-wrap: wrap; margin-top: .7rem }
-small { font-size: .92rem }
-ul { padding-left: 1.2rem }
-li { margin: .5rem 0 }
+body {
+  max-width: 45rem;
+  margin: auto;
+  padding: clamp(1.6rem, 6vw, 4rem) clamp(1.2rem, 5vw, 2rem);
+  font: 1rem/1.58 system-ui, sans-serif;
+  color: #343e49;
+}
+h1, h2 { font: bold 1.55rem/1.2 Georgia, serif; color: #192738; margin: 0 }
+h1 { font-size: clamp(2.2rem, 6vw, 2.8rem) }
+h2 { border-bottom: 1px solid #d7dfe5; padding-bottom: .45rem; margin: 2rem 0 .8rem }
+h3 { color: #192738; font-size: 1.04rem; margin: 0 0 .2rem }
+p { margin: .3rem 0 }
+a { color: #155b91; text-underline-offset: .19em; text-decoration-thickness: 1px }
+a:hover, a:focus-visible { color: #092e51; text-decoration-thickness: 2px }
+header { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .4rem 1.6rem; margin-bottom: 1.4rem }
+header img { grid-row: span 2; width: 7rem; height: 7rem; object-fit: cover; object-position: center 32%; border-radius: 50% }
+h1 { align-self: end }
+nav { display: flex; gap: .4rem 1.05rem; flex-wrap: wrap; align-self: start }
+nav a:first-child { font-weight: 600 }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; margin: 1rem 0 }
+dt, strong { color: #192738; font-weight: 650 }
+dd { margin: 0 }
+small { font-size: .92rem; color: #525f6d }
+.school { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 .8rem; margin-top: 1rem }
+@media (max-width: 40rem) {
+  header { gap: .9rem 1rem }
+  header img { grid-row: auto; width: 5rem; height: 5rem }
+  h1 { align-self: center }
+  nav { grid-column: 1 / -1 }
+  dl { display: block }
+  dt { margin-top: .85rem }
+}
 </style>
 </head>
 <body>
 <header>
 <img src="headshot.jpg" alt="Will Suan" width="300" height="300">
-<div>
 <h1>Will Suan</h1>
 <nav aria-label="Contact and profiles">
 <a href="resume.pdf" type="application/pdf">Résumé (PDF)</a>
@@ -34,36 +52,47 @@ li { margin: .5rem 0 }
 <a href="https://www.linkedin.com/in/willsuan">LinkedIn</a>
 <a href="https://x.com/WillSuan">X</a>
 </nav>
-</div>
 </header>
 <main>
-<p style="margin-top: 1.25rem">I’m a computational scientist exploring how AI and robotics can complement theory and experiments in molecular engineering.</p>
-<p style="margin-top: .65rem">I’m based in Boulder, CO, and looking for software engineering and research roles in San Francisco and the broader Bay Area.</p>
+<p>I’m a computational scientist working on molecular engineering. I use AI and robotics alongside theory and experiments.</p>
+<p>Based in Boulder, CO, I’m looking for software engineering and research roles, especially in the San Francisco Bay Area.</p>
+
 <h2>Natural Sciences</h2>
 <h3><a href="https://github.com/willsuan/computational-microscopy">Computational Microscopy</a></h3>
-<p>Seven studies test whether different ways of analyzing the same microscope readings can improve calibration, detect defects, or shorten the wait between scans. Six use simulations, and one uses measured images with rows removed.</p>
+<p>Can software extract more information from the same microscope readings? Seven studies compare methods for tasks such as calibrating an electron beam, finding defects, and deciding when to restart a scan. Six use simulations. One tests how well algorithms restore missing rows in measured images.</p>
+
 <h2>ML and Robotics</h2>
-<h3><a href="https://github.com/willsuan/2026-Rover-Code">CU Boulder rover · University Rover Challenge 2026</a></h3>
-<p>ROS 2 software for the team’s rover, including <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/5">object detection</a>, <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/6">message interfaces</a>, and <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/4">timeouts for stale motion commands</a>.</p>
+<h3><a href="https://github.com/willsuan/2026-Rover-Code">CU Boulder Rover</a> · University Rover Challenge 2026</h3>
+<p>I updated the rover’s ROS 2 software to publish <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/5">timestamped object detections</a> for each camera frame it processes. I also proposed <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/6">shared messages for motion and sensing</a> and <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/4">timeouts for stale motion commands</a>.</p>
+
 <h2>Open Source Contributions</h2>
 <p>Selected pull and merge requests</p>
-<ul>
-<li><strong>GROMACS</strong> · <a href="https://gitlab.com/gromacs/gromacs/-/merge_requests/6647">Correct the net-charge virial for PME and direct Ewald</a></li>
-<li><strong>JAX</strong> · <a href="https://github.com/jax-ml/jax/pull/43751">Respect the selected matrix triangle when differentiating eigh</a></li>
-<li><strong>JAX MD</strong> · <a href="https://github.com/jax-md/jax-md/pull/458">Reduce neighbor list memory use</a>, <a href="https://github.com/jax-md/jax-md/pull/461">conserve charge in ReaxFF</a>, and <a href="https://github.com/jax-md/jax-md/pull/462">prevent nonfinite Stillinger–Weber gradients</a></li>
-<li><strong>MACE</strong> · <a href="https://github.com/ACEsuit/mace/pull/1944">Handle missing energy labels</a> and <a href="https://github.com/ACEsuit/mace/pull/1947">retry sampling when duplicate frames appear</a></li>
-<li><strong>Equinox</strong> · <a href="https://github.com/patrick-kidger/equinox/pull/1301">Avoid rebuilding filter_jit outputs twice</a></li>
-</ul>
+<dl>
+<dt>GROMACS</dt>
+<dd><a href="https://gitlab.com/gromacs/gromacs/-/merge_requests/6647">Correct the net-charge virial for PME and direct Ewald</a></dd>
+<dt>JAX</dt>
+<dd><a href="https://github.com/jax-ml/jax/pull/43751">Respect the selected matrix triangle when differentiating <code>eigh</code></a></dd>
+<dt>JAX MD</dt>
+<dd><a href="https://github.com/jax-md/jax-md/pull/458">Reduce neighbor list memory use</a>, <a href="https://github.com/jax-md/jax-md/pull/461">conserve charge in ReaxFF</a>, and <a href="https://github.com/jax-md/jax-md/pull/462">prevent nonfinite Stillinger–Weber gradients</a></dd>
+<dt>chemtrain</dt>
+<dd><a href="https://github.com/tummfm/chemtrain/pull/21">Use each frame’s simulation box and reference state when reweighting trajectories</a></dd>
+<dt>MACE</dt>
+<dd><a href="https://github.com/ACEsuit/mace/pull/1944">Handle missing energy labels</a>, <a href="https://github.com/ACEsuit/mace/pull/1947">retry sampling after duplicate frames</a>, and <a href="https://github.com/ACEsuit/mace/pull/1949">preserve layer widths when rebuilding models</a></dd>
+<dt>Equinox</dt>
+<dd><a href="https://github.com/patrick-kidger/equinox/pull/1301">Avoid rebuilding <code>filter_jit</code> outputs twice</a></dd>
+</dl>
 <small><a href="https://github.com/search?q=author%3Awillsuan+is%3Apublic&amp;type=pullrequests">All public GitHub pull requests</a></small>
+
 <h2>Volunteering</h2>
 <h3><a href="https://bouldercounty.gov/safety/jail/programs/#:~:text=Math%20Circle">Boulder Math Circle</a></h3>
-<p>Volunteers and people incarcerated at Boulder County Jail work through math problems together and share different ways to solve them.</p>
+<p>Volunteers and participants at Boulder County Jail solve math problems together and compare approaches.</p>
+
 <h2>Education</h2>
-<h3>University of Colorado Boulder</h3>
-<p>M.S. in Materials Science and Engineering <small>(Expected Spring 2028)</small></p>
-<p>M.S. in Electrical and Computer Engineering <small>(Expected Spring 2028)</small></p>
-<h3>The University of Texas at Austin</h3>
-<p>B.S. in Mathematics <small>(Spring 2026)</small></p>
+<div class="school"><h3>University of Colorado Boulder</h3><small>Expected Spring 2028</small></div>
+<p>M.S. in Materials Science and Engineering<br>
+M.S. in Electrical and Computer Engineering</p>
+<div class="school"><h3>The University of Texas at Austin</h3><small>Spring 2026</small></div>
+<p>B.S. in Mathematics</p>
 </main>
 </body>
 </html>
