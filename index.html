@@ -28,7 +28,14 @@ nav a:first-child { font-weight: 600 }
 .project { display: grid; grid-template-columns: 1fr 10.5rem; gap: 1.4rem; align-items: start }
 figure { margin: .3rem 0 0 }
 figure img { width: 100%; height: auto; display: block; border-radius: 4px }
-.drive { aspect-ratio: 1; object-fit: cover; object-position: 37% center }
+fieldset { margin: 1rem 0; padding: 0; border: 0; min-width: 0 }
+legend { font-weight: 650; padding: 0; margin-bottom: .35rem }
+fieldset label { display: inline-flex; align-items: center; gap: .3rem; padding: .4rem 0; margin-right: .8rem; cursor: pointer; font-size: .92rem }
+fieldset input { margin: 0; accent-color: #155b91 }
+fieldset figure { width: 100%; margin: .4rem 0; display: none }
+fieldset figcaption { text-align: left; font-size: .94rem }
+fieldset:has(#forecast:checked) .forecast, fieldset:has(#straight:checked) .straight, fieldset:has(#turn:checked) .turn { display: block }
+@supports not selector(:has(*)) { fieldset figure { display: block } fieldset label { display: none } }
 figcaption { font-size: .82rem; color: #525f6d; margin-top: .4rem; text-align: center }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; margin: 1rem 0 }
 dt, strong { color: #192738; font-weight: 650 }
@@ -68,7 +75,7 @@ small { font-size: .92rem; color: #525f6d }
 <div class="project">
 <div>
 <h3><a href="https://github.com/willsuan/computational-microscopy">Computational Microscopy</a></h3>
-<p>Can software extract more information from the same microscope readings? Seven studies compare methods for tasks such as calibrating an electron beam, finding defects, and deciding when to restart a scan. Six use simulations. One tests how well algorithms restore missing rows in measured images.</p>
+<p>We reduced mean position error from 582 to 448 µm across 63 simulated microscopes by using both beam spot width and position for calibration. In another of our seven studies, we processed simulated STEM scans 27% faster by detecting defects directly from measured pixels, with no clear change in detection accuracy.</p>
 </div>
 <figure>
 <img src="afm.png" width="320" height="320" alt="Simulated surface height map with bright peaks and dark depressions">
@@ -77,16 +84,28 @@ small { font-size: .92rem; color: #525f6d }
 </div>
 
 <h2>ML and Robotics</h2>
-<div class="project">
-<div>
 <h3><a href="https://github.com/willsuan/2026-Rover-Code">CU Boulder Rover</a> · University Rover Challenge 2026</h3>
 <p>I updated the rover’s ROS 2 software to publish <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/5">timestamped object detections</a> for each camera frame it processes. I also proposed <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/6">shared messages for motion and sensing</a> and <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/4">timeouts for stale motion commands</a>.</p>
-</div>
-<figure>
-<a href="rover-drive.jpg"><img class="drive" src="rover-drive.jpg" width="960" height="540" alt="View full simulation frame of the six-wheeled CU rover approaching an obstacle"></a>
-<figcaption><a href="https://github.com/willsuan/2026-Rover-Code/tree/7e1ba572753c19bacc378cf122062c7bbad0bddf/tools/drive_review/film/choices">Drive simulation</a></figcaption>
+
+<fieldset>
+<legend>Predicting suspension strikes</legend>
+<label><input id="forecast" type="radio" name="drive" checked>Forecast</label>
+<label><input id="straight" type="radio" name="drive">Straight</label>
+<label><input id="turn" type="radio" name="drive">Turn</label>
+<figure class="forecast">
+<a href="forecast.jpg"><img src="forecast.jpg" alt="Seven predicted rover paths and their strike scores. Drive C is highlighted." width="1280" height="720"></a>
+<figcaption>The model uses the same camera history to predict four positions over two seconds for each steering command. Compare the straight drive (D) with the turn (C).</figcaption>
 </figure>
-</div>
+<figure class="straight">
+<a href="straight.jpg"><img src="straight.jpg" alt="A cutaway shows the suspension striking the edge of a step." width="1280" height="720"></a>
+<figcaption>The model gave the straight drive a 96.5% strike score. In the simulation, the front right suspension hit the step after 1.364 seconds.</figcaption>
+</figure>
+<figure class="turn">
+<a href="turn.jpg"><img src="turn.jpg" alt="The cyan simulated path closely follows the amber forecast." width="1280" height="720"></a>
+<figcaption>The turn scored 0.77% and cleared the step. After two seconds, the rover ended up 43 mm from its predicted position.</figcaption>
+</figure>
+</fieldset>
+<small><a href="https://github.com/willsuan/2026-Rover-Code/tree/7e1ba572753c19bacc378cf122062c7bbad0bddf/tools/drive_review/film/choices">Simulation code and experiment notes</a></small>
 
 <h2>Open Source Contributions</h2>
 <p>Selected pull and merge requests</p>
