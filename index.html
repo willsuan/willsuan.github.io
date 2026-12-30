@@ -25,6 +25,10 @@ header img { grid-row: span 2; width: 7rem; height: 7rem; object-fit: cover; obj
 h1 { align-self: end }
 nav { display: flex; gap: .4rem 1.05rem; flex-wrap: wrap; align-self: start }
 nav a:first-child { font-weight: 600 }
+.project { display: grid; grid-template-columns: 1fr 10.5rem; gap: 1.4rem; align-items: start }
+figure { margin: .3rem 0 0 }
+figure img { width: 100%; height: auto; display: block; border-radius: 4px }
+figcaption { font-size: .82rem; color: #525f6d; margin-top: .4rem; text-align: center }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.4rem; margin: 1rem 0 }
 dt, strong { color: #192738; font-weight: 650 }
 dd { margin: 0 }
@@ -35,6 +39,8 @@ small { font-size: .92rem; color: #525f6d }
   header img { grid-row: auto; width: 5rem; height: 5rem }
   h1 { align-self: center }
   nav { grid-column: 1 / -1 }
+  .project { grid-template-columns: 1fr; gap: .6rem }
+  figure { width: min(100%, 15rem); margin: 0 auto }
   dl { display: block }
   dt { margin-top: .85rem }
 }
@@ -58,12 +64,28 @@ small { font-size: .92rem; color: #525f6d }
 <p>Based in Boulder, CO, I’m looking for software engineering and research roles, especially in the San Francisco Bay Area.</p>
 
 <h2>Natural Sciences</h2>
+<div class="project">
+<div>
 <h3><a href="https://github.com/willsuan/computational-microscopy">Computational Microscopy</a></h3>
 <p>Can software extract more information from the same microscope readings? Seven studies compare methods for tasks such as calibrating an electron beam, finding defects, and deciding when to restart a scan. Six use simulations. One tests how well algorithms restore missing rows in measured images.</p>
+</div>
+<figure>
+<img src="afm.png" width="320" height="320" alt="Simulated surface height map with bright peaks and dark depressions">
+<figcaption>Simulated AFM scan</figcaption>
+</figure>
+</div>
 
 <h2>ML and Robotics</h2>
+<div class="project">
+<div>
 <h3><a href="https://github.com/willsuan/2026-Rover-Code">CU Boulder Rover</a> · University Rover Challenge 2026</h3>
 <p>I updated the rover’s ROS 2 software to publish <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/5">timestamped object detections</a> for each camera frame it processes. I also proposed <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/6">shared messages for motion and sensing</a> and <a href="https://github.com/CUB-URC/2026-Rover-Code/pull/4">timeouts for stale motion commands</a>.</p>
+</div>
+<figure>
+<img src="rover-vision.svg" width="320" height="320" alt="Illustrated bounding boxes around a hammer and a bottle">
+<figcaption>Rover vision illustration</figcaption>
+</figure>
+</div>
 
 <h2>Open Source Contributions</h2>
 <p>Selected pull and merge requests</p>

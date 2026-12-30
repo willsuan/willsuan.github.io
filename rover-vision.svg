@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<title>Illustration of hammer and bottle detections</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#20354b"/><stop offset="1" stop-color="#576984"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#8393a4"/><stop offset=".38" stop-color="#eff3f7"/><stop offset="1" stop-color="#a5b2bc"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#096977"/><stop offset=".25" stop-color="#66b7b3"/><stop offset=".6" stop-color="#328990"/><stop offset="1" stop-color="#104854"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c7dbe6" opacity=".15"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h320v320H0z"/>
+<path fill="url(#grid)" d="M0 0h320v320H0z"/>
+<g fill="#091932" opacity=".45"><ellipse cx="247" cy="263" rx="42" ry="7"/><path d="m51 242 56-133 24 10-62 128z"/></g>
+<g transform="rotate(22 97 164)">
+<rect x="87" y="92" width="21" height="162" rx="6" fill="#df9957"/>
+<rect x="88" y="105" width="5" height="140" rx="2" fill="#fabc77"/>
+<rect x="84" y="174" width="27" height="86" rx="7" fill="#192735"/>
+<path d="M88 187h19m-19 12h19m-19 12h19m-19 12h19m-19 12h19m-19 12h19" stroke="#495a6c" stroke-width="5"/>
+<path d="M63 73h16v7h9v-5h24q24 2 38 32-22-15-39-8v9H85v-7h-7v7H63z" fill="url(#metal)" stroke="#17283b" stroke-width="2"/>
+</g>
+<path fill="url(#glass)" stroke="#162c40" stroke-width="2" d="M225 123h26v18c0 15 20 15 20 34v75q0 11-11 11h-44q-11 0-11-11v-75c0-19 20-19 20-34z"/>
+<rect x="222" y="110" width="32" height="19" rx="4" fill="#e9b475"/>
+<path d="M206 186h64v44h-64z" fill="#e4dfcd"/><path d="M214 196h48m-48 6h32" stroke="#7c8989" stroke-width="3"/>
+<g fill="none" stroke-width="2.5"><rect x="39" y="58" width="142" height="207" stroke="#ffc789"/><rect x="196" y="101" width="84" height="169" stroke="#85f2dc"/></g>
+<path fill="#ffc789" d="M38 31h100v28H38z"/><path fill="#85f2dc" d="M195 74h86v28h-86z"/>
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#142437"><text x="47" y="52">hammer</text><text x="205" y="95">bottle</text></g>
+</svg>
